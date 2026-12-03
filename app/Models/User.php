@@ -29,4 +29,9 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+    // un utilisateur peut emprunter un ou plusieurs livres
+    public function borrows(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Borrow::class);
+    }
 }
