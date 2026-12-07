@@ -1,12 +1,11 @@
 <?php
 
+use App\Http\Controllers\BibliothequeController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
-
+// chargement de la page d'accauil en utilisant bibliothequeController via la méthode index
+Route::get('/',[BibliothequeController::class,'index'])->name('acceuil');
 Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
