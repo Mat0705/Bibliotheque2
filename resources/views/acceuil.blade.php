@@ -9,9 +9,16 @@
     
     
 <div class="catalog-list">
-{{-- affichage de la liste des livres disponible --}}
-    <x-book-item/>
+    {{-- affichage de la liste des livres disponible --}}
 
+
+    @forelse ($books as $book )
+        <x-book-item :book="$book"/>
+        
+    @empty
+        aucun livre
+        
+    @endforelse
 </div>
 
 @endsection

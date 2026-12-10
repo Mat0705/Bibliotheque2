@@ -11,9 +11,10 @@ class BookItem extends Component
     /**
      * Create a new component instance.
      */
-    public function __construct()
+    public $book=[];
+    public function __construct($book)
     {
-        //
+        $this->book = $book;
     }
 
     /**
